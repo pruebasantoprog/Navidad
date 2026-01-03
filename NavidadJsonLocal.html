@@ -35,16 +35,16 @@
     <br/>
     <div id="gifanimados">
         <marquee direction="right">
-        <img src="santa.gif" width="128" height="72" alt="santa" id="santa">
+        <img src="claus.gif" width="128" height="72" alt="santa" id="santa">
         </marquee>
     </div>
     <div class="inicio">
         <h1><u>Sorteo de Navidad</u></h1>
         <br/>
         
-        <button id="cargarDatos">Comprobar Número</button>
         <label for="start">Introduce Número:</label>   
         <input type="number" name="numlot" id="numlot" min="0" max="99999" step="1" maxlength="5"/>
+        <button id="cargarDatos">Comprobar Número</button>
         
         <br/><br/>
     </div>
@@ -264,7 +264,20 @@ function iniciar(){
                     {"Anio":"2024","Categoria":"5º Premios","Numero":"72853","Premio":"6000","PremioSerie":"60000"},
                     {"Anio":"2024","Categoria":"5º Premios","Numero":"74778","Premio":"6000","PremioSerie":"60000"},
                     {"Anio":"2024","Categoria":"5º Premios","Numero":"75143","Premio":"6000","PremioSerie":"60000"},
-                    {"Anio":"2024","Categoria":"5º Premios","Numero":"97345","Premio":"6000","PremioSerie":"60000"}
+                    {"Anio":"2024","Categoria":"5º Premios","Numero":"97345","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"El Gordo","Numero":"79432","Premio":"400000","PremioSerie":"4000000"},
+                    {"Anio":"2025","Categoria":"2º Premio","Numero":"70048","Premio":"125000","PremioSerie":"1250000"},
+                    {"Anio":"2025","Categoria":"3º Premio","Numero":"90693","Premio":"50000","PremioSerie":"500000"},
+                    {"Anio":"2025","Categoria":"4º Premios","Numero":"25508","Premio":"20000","PremioSerie":"200000"},
+                    {"Anio":"2025","Categoria":"4º Premios","Numero":"78477","Premio":"20000","PremioSerie":"200000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"23112","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"25412","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"18669","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"41716","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"60649","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"61366","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"77715","Premio":"6000","PremioSerie":"60000"},
+                    {"Anio":"2025","Categoria":"5º Premios","Numero":"94273","Premio":"6000","PremioSerie":"60000"}
                     ]
                     }];
 
@@ -849,7 +862,7 @@ function calcularNumeros(arrayDeNumeros,media){
                     console.log("Entra en for");
                     if(celdas[j].textContent==numero.toString()){
                         encontrado=true;
-                        filasEncontradas+="<tr><td>El numero "+numero+" fue "+celdas[j-1].textContent+" en el año "+celdas[j-2].textContent +"con premio a la serie de "+celdas[j+2].textContent+"</td></tr>";                       
+                        filasEncontradas+="<tr><td>El numero "+numero+" fue "+celdas[j-1].textContent+" en el año "+celdas[j-2].textContent +" con premio a la serie de "+celdas[j+2].textContent+"</td></tr>";                       
                         j=celdas.length;
                     }
                 }

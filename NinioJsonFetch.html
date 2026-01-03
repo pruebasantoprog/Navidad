@@ -37,16 +37,16 @@
     <br/>
     <div id="gifanimados">
         <marquee direction="right">
-        <img src="santa.gif" width="128" height="72" alt="santa" id="santa">
+        <img src="claus.gif" width="128" height="72" alt="santa" id="santa">
         </marquee>
     </div>
     <div class="inicio">
         <h1><u>Sorteo de El Niño</u></h1>
         <br/>
         
-        <button id="cargarDatos">Comprobar Número</button>
         <label for="start">Introduce Número:</label>   
         <input type="number" name="numlot" id="numlot" min="0" max="99999" step="1" maxlength="5"/>
+        <button id="cargarDatos">Comprobar Número</button>
         <br/><br/>
         <div><a href='https://es.wikipedia.org/wiki/Sorteo_Extraordinario_del_Ni%C3%B1o' target='_blank'> Historía de El Nino</a></div>
         <br/><br/>
@@ -247,7 +247,7 @@ function iniciar(){
 
            
 
-           let tablaTerminaciones="<tr><th colspan="+arrayTerminacion.length+">Terminaciones PrimerPremio</th></tr>";
+           let tablaTerminaciones="<tr><th colspan="+arrayTerminacion.length+">Terminaciones Primer Premio</th></tr>";
            tablaTerminaciones+="<tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>";
            tablaTerminaciones+="<tr>";
            arrayTerminacion.forEach((terminacion,indice)=>{
