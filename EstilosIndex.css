@@ -97,6 +97,27 @@
         margin: 1rem;
     }
 
+     .marquee {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .marquee img {
+        display: inline-block;
+        padding-right: 100%;
+        animation: desplazamiento 15s linear infinite;
+    }
+
+    @keyframes desplazamiento {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(100%);
+        }
+    }
+
     @media(max-width:1039px){
         .estilopagina{
             width: auto;

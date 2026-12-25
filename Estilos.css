@@ -87,6 +87,29 @@
         /*Hacemos desaparecer el check*/
         display: none;
     }
+
+    .marquee {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .marquee img {
+        display: inline-block;
+        padding-right: 100%;
+        animation: desplazamiento 15s linear infinite;
+    }
+
+    @keyframes desplazamiento {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(100%);
+        }
+    }
+
+
     @media(max-width:1039px){
         nav{
             justify-content: flex-start;
@@ -157,18 +180,9 @@
         text-align: center;
     }
 
-    /*h1{
-        text-align: center;
-    }*/
-
     #cargarDatos{
        margin: 0 auto;
     }
-
-    /*#imagen{
-        margin: 0 auto;
-        padding: 0 10px;
-    }*/
 
     table{
         margin: 0 auto;
@@ -213,6 +227,7 @@
         border:5px outset blue;
         box-shadow: 5px 5px 15px 5px black;
         padding: 1px;
+        transition: transform .9s ease-in-out .7s;
     }
 
     #gifanimados img{
@@ -222,7 +237,7 @@
     #banner img:hover{
         -ms-transform: scale(1.2);
         transform: scale(1.2);
-        transition:-webkit-transform 0.9s ease-in-out 0.5s;
+        /*transition:-webkit-transform 0.9s ease-in-out 0.5s;*/
     }
 
     #filasEncontradas tr{
