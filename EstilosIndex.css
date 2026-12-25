@@ -350,16 +350,27 @@
         color: rgb(31,83,44);
     }
 
+    .tarjetaNavidad button, .tarjetaNinio button{
+         transition: transform .5s ease-in-out; 
+    }
     /*Pruebas 28-11-2025*/
     .tarjetaNavidad button:hover{
         background-color: rgb(16, 16, 59);
         color: antiquewhite;
+        transform: scale(1.2);
     }
 
     /*Pruebas 28-11-2025*/
     .tarjetaNinio button:hover{
         background-color: rgb(27, 50, 36);
         color: antiquewhite;
+        transform: scale(1.2);
+    }
+
+    .tarjetaNavidad button:active, .tarjetaNinio button:active{
+        transform: scale(.9);
+        background-color: rgb(107, 152, 124);
+        border: solid 1px yellow;
     }
 
     .tarjetas i{
