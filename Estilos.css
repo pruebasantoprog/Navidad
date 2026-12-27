@@ -109,53 +109,10 @@
         }
     }
 
-
-    @media(max-width:1039px){
-        nav{
-            justify-content: flex-start;
-        }
-        .drawer{
-            display:block
-        }
-        nav h1{
-            border-left: 1rem;
-        }
-        ul{
-            position: fixed;
-            width: 50%;
-            height: 100vh;
-            background-color: var(--backgroung);
-            top: 10vh;
-            /*Ponemos -100% para que solo aparezca cuando hacemos clic en el menú*/
-            left: -100%;
-            text-align: left;
-            transition: all .5s;
-            display: flex;
-            flex-direction: column;
-            /*Estiramos los elementos para rellenar*/
-            align-content: stretch;
-        }
-        nav ul li{
-            padding: 1rem 0;
-            display: flex;
-            /*Separamos un poco los li*/
-            flex-direction: column;
-            /*Separamos de la iquierda para que no aparezca tan pedago*/
-            padding-left: 2rem;
-            /*Ponemos un borde abajo para hacer la separación y le ponemos un gradiente con transparencia rgba para suavizarlo*/
-            border-bottom: solid .1rem rgba(201,196,196,0.4);
-        }
-        /*Si esta chequeado mostramos el menu con 0 sino es -100*/
-        #ckbox:checked ~ .menu-box{
-            left:0;
-        }
-    }
-    /*Fin Barra de Navegación*/
-
-
     html{
         background-color: rgb(183, 89, 89);
     }
+
     .estilopagina{
         font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
         color: black;
@@ -213,7 +170,7 @@
         background-color: #FDD041;
     }
 
-    /*Ponemos en verde las filas pares de la tabla*/
+     /*Ponemos en verde las filas pares de la tabla*/
     #media tr:nth-child(even){
         background-color: rgb(125, 189, 159);
     }
@@ -227,17 +184,13 @@
         border:5px outset blue;
         box-shadow: 5px 5px 15px 5px black;
         padding: 1px;
-        transition: transform .9s ease-in-out .7s;
+        width: 760px;
+        height: 198px;
+        /*transition: transform .9s ease-in-out .7s;*/
     }
 
     #gifanimados img{
         border:5px outset green;
-    }
-
-    #banner img:hover{
-        -ms-transform: scale(1.2);
-        transform: scale(1.2);
-        /*transition:-webkit-transform 0.9s ease-in-out 0.5s;*/
     }
 
     #filasEncontradas tr{
@@ -251,6 +204,9 @@
         border-radius: 4px;            
     }
 
+    #termigordo{
+        display: none;
+    }
     #termigordo td {
         vertical-align: bottom;            
         height: 100%; /* Asegura que el div tome el 100% de la altura de la celda */
@@ -330,6 +286,115 @@
         font-size: 3rem;
     }
 
-    button{
+    button {
         min-width: 4rem;
+        background-color: rgb(23, 77, 50);
+        color: bisque;
+        border: 2px solid rgb(198, 156, 54);
+        border-radius: 8px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: .2rem .5rem .5rem rgba(0,0,0,0.4);
     }
+
+    button:hover {
+        /*background-color: rgb(40, 115, 75);*/
+        background-color: #A52835;
+        border-color: rgb(216, 182, 106);
+    }
+
+    button:active {
+        /*background-color: rgb(16, 57, 35);*/
+        background-color: #80601C;
+        transform: scale(0.97);
+        box-shadow: .1rem .3rem .3rem rgba(0,0,0,0.4);
+    }
+
+    .contenedorTerminaciones{
+        width: 98%;
+        min-width: 0;
+        min-width: 0;
+        display: flex;
+    }
+
+
+    @media(max-width:1039px){
+        .estilopagina{
+            width: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        nav{
+            justify-content: flex-start;
+        }
+        .drawer{
+            display:block
+        }
+        nav h1{
+            border-left: 1rem;
+        }
+        ul{
+            position: fixed;
+            width: 50%;
+            height: 100vh;
+            background-color: var(--backgroung);
+            top: 10vh;
+            /*Ponemos -100% para que solo aparezca cuando hacemos clic en el menú*/
+            left: -100%;
+            text-align: left;
+            transition: all .5s;
+            display: flex;
+            flex-direction: column;
+            /*Estiramos los elementos para rellenar*/
+            align-content: stretch;
+        }
+        nav ul li{
+            padding: 1rem 0;
+            display: flex;
+            /*Separamos un poco los li*/
+            flex-direction: column;
+            /*Separamos de la iquierda para que no aparezca tan pedago*/
+            padding-left: 2rem;
+            /*Ponemos un borde abajo para hacer la separación y le ponemos un gradiente con transparencia rgba para suavizarlo*/
+            border-bottom: solid .1rem rgba(201,196,196,0.4);
+        }
+        /*Si esta chequeado mostramos el menu con 0 sino es -100*/
+        #ckbox:checked ~ .menu-box{
+            left:0;
+        }
+
+        #banner img{
+            width: 60%;
+        }
+        table{
+            width: auto;
+        }
+        #termigordo{
+            display: table;
+        }
+        #mychartTerminaciones{
+            width: 100%;
+        }
+        .contenedorTerminaciones{
+            display: none;
+        }
+    }
+    /*Fin Barra de Navegación*/
+
+    
+
+   
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+    
+    

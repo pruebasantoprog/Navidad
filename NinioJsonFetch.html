@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,9 @@
     <link href="Estilos.css"  rel="stylesheet">
 
     <!--Para evitar error :5500/favicon.ico:1 poner <link rel="shortcut icon" href="">  -->
-    <link rel="shortcut icon" href="">
+    <!--<link rel="shortcut icon" href="">-->
+    <!--Icono página-->
+    <link rel="icon" href="icono.png">
 
     <!-- Usando los iconos de font oson 4-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -31,8 +33,8 @@
             </ul>
         </nav>
     </header>
-    <div id="banner">
-        <img src="fotonavidad.jpg" width="760" height="198" alt="Navidad" id="imagen">
+    <div id="banner">        
+        <img src="sorteoninio.webp" width="760" height="300" alt="Navidad" id="imagen">
     </div>
     <br/>
     <!--<div id="gifanimados">
@@ -47,7 +49,7 @@
         <h1><u>Sorteo de El Niño</u></h1>
         <br/>
         
-        <label for="start">Introduce Número:</label>   
+        <label for="numlot">Introduce Número:</label>   
         <input type="number" name="numlot" id="numlot" min="0" max="99999" step="1" maxlength="5"/>
         <button id="cargarDatos">Comprobar Número</button>
         <br/><br/>
@@ -57,6 +59,9 @@
     <div><table id="filasEncontradas" caption="Atención"></table></div>
     <div id="resultado">
         <table id="termigordo"></table>
+        <div class="contenedorTerminaciones">
+			<canvas id="mychartTerminaciones"></canvas>
+		</div>
         <table id="decenagordo"></table>
         <table id="centenagordo"></table>
         <table id="millargordo"></table>
@@ -70,6 +75,7 @@
     </div>
 </body>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
 <script>
         
         window.addEventListener("load",iniciar,false);
@@ -260,6 +266,10 @@ function iniciar(){
                                                     +`${terminacion}`+"<br/>"+obtenerPorcentajeNumero(arrayTerminacion,indice).replace('.',',')+"%</div>";
                                 console.log("Terminacion en % ",obtenerPorcentajeNumero(arrayTerminacion,indice).replace('.',','));
                                 tablaTerminaciones+="</td>";
+                                if(indice==5){
+                                    tablaTerminaciones+="</tr>";
+                                    tablaTerminaciones+="<tr>";
+                                }
                             });
            tablaTerminaciones+="</tr>";
 
@@ -335,6 +345,99 @@ function iniciar(){
            document.getElementById("media").innerHTML=tablaMedia;
            
            document.getElementById("cargarDatos").addEventListener("click",function() { calcular(); },false);
+
+           const terminacionesPorcentaje=[];
+           const nombresColumna=[];
+           arrayTerminacion.forEach((terminacion,indice)=>{
+                nombresColumna.push("Term"+indice+": "+obtenerPorcentajeNumero(arrayTerminacion,indice).replace('.',',')+"%");
+           });
+           //const nombresColumna=["Term:0","Term:1","Term:2","Term:3","Term:4","Term:5","Term:6","Term:7","Term:8","Term:9"];
+           //const valoresTeminacion=[];
+           const ctxTerminaciones=document.getElementById("mychartTerminaciones");
+           const mychartTerminaciones=new Chart(ctxTerminaciones,
+                {
+                    type: 'bar',
+                    data:{
+                        labels: nombresColumna,
+                        datasets: [{
+                            label: 'Nº Veces',
+                            data: arrayTerminacion,
+                            backgroundColor:[
+                                'rgb(23, 77, 50)',
+                                'rgb(165, 40, 53)',
+                                'rgb(198, 156, 54)',
+                                'rgb(40, 115, 75)',
+                                'rgb(196, 72, 80)',
+                                'rgb(216, 182, 106)',
+                                'rgb(120, 150, 106)',
+                                'rgb(120, 45, 56)',
+                                'rgb(232, 217, 181)',
+                                'rgb(57, 133, 104)'                               
+                            ],
+                            borderColor:[
+                                'oklch(from rgb(23, 77, 50) calc(l + 0.3) c h)','oklch(from rgb(165, 40, 53) calc(l + 0.3) c h)',
+                                'oklch(from rgb(198, 156, 54) calc(l + 0.3) c h)','oklch(from rgb(40, 115, 75) calc(l + 0.3) c h)',
+                                'oklch(from rgb(196, 72, 80) calc(l + 0.3) c h)','oklch(from rgb(216, 182, 106) calc(l + 0.3) c h)',
+                                'oklch(from rgb(120, 150, 106) calc(l + 0.3) c h)','oklch(from rgb(120, 45, 56) calc(l + 0.3) c h)',
+                                'oklch(from rgb(232, 217, 181) calc(l + 0.3) c h)','oklch(from rgb(57, 133, 104) calc(l + 0.3) c h)'
+                            ],
+                            borderWidth:1.5
+                        }]
+                    },
+                    options: {
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'rgb(30, 30, 195)',     // color del texto del label
+                                    font: {
+                                        //size: 16,       // tamaño del texto
+                                        size: getResponsiveFontSize(ctxTerminaciones),
+                                        family: 'Lato', 
+                                        weight: 'bold'  // negrita opcional
+                                    },
+                                    padding: 20         // separación entre labels
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Total Terminacion Primer Premio (pasar ratón por encima)',
+                                color:  'rgb(30, 30, 195)',   
+                                font: {
+                                    //size: 20,
+                                    size: getResponsiveFontSize(ctxTerminaciones),
+                                    family: 'Lato'
+                                }
+                            },
+                            tooltip: {
+                                bodyFont: {
+                                    size: 22   // tamaño del texto principal
+                                },
+                                titleFont: {
+                                    size: 20   // tamaño del título del tooltip
+                                },
+                                /*footerFont: {
+                                    size: 22   // si usas footer
+                                }*/
+                            },
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                color: 'rgb(30, 30, 195)',   // ← cambia aquí el color del texto
+                                font: {
+                                    size: 14
+                                }
+                                }
+                            },
+                            y: {
+                                ticks: {
+                                color: 'rgb(30, 30, 195)'
+                                }
+                            }
+                        }
+                    }
+            });
+
         /*Final de Fetch*/
         })
 }
@@ -466,8 +569,8 @@ function incrementarNumero(arrayNum,numero){
                 }*/
                 
                 for(let j=0;j<celdas.length;j++){                
-                    
-                    if(celdas[j].textContent.toString().padStart(5,0)==numero.toString().padStart(5,0)){
+                    console.log("Number.isNaN(numero)",Number.isNaN(numero));
+                    if(celdas[j].textContent!=0 && celdas[j].textContent.toString().padStart(5,0)==numero.toString().padStart(5,0)){
                         encontrado=true;
                         if(j==1){categoria="Primer"}
                         if(j==2){categoria="Segundo"}
@@ -485,5 +588,14 @@ function incrementarNumero(arrayNum,numero){
             document.getElementById("filasEncontradas").innerHTML=filasEncontradas;
 
         }
+
+    function getResponsiveFontSize(ctx) {
+		const width = ctx.clientWidth;
+		return Math.max(20, Math.min(width * 0.04, 30)); 
+		// mínimo 20px, máximo 30px
+	}
+    
+
+
 </script>
 </html>
